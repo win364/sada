@@ -1,0 +1,43 @@
+{
+  "version": 2,
+  "name": "mines-predictor",
+  "builds": [
+    {
+      "src": "predictor.html",
+      "use": "@vercel/static"
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/predictor.html"
+    },
+    {
+      "source": "/static/css/(.*)",
+      "destination": "/static/css/$1"
+    },
+    {
+      "source": "/static/media/(.*)",
+      "destination": "/static/media/$1"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Access-Control-Allow-Methods",
+          "value": "GET, POST, PUT, DELETE, OPTIONS"
+        },
+        {
+          "key": "Access-Control-Allow-Headers",
+          "value": "Content-Type, Authorization"
+        }
+      ]
+    }
+  ]
+}
